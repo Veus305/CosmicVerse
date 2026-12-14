@@ -6,6 +6,12 @@ const products = [
   { id: 4, n: "Camera drone 4K", c: "Gadgets", p: 1990, was: 2490, i: "🚁", img: "j4.jpg" },
   { id: 5, n: "Electric moped 45 km/h", c: "Scooters", p: 17990, i: "🛵" },
   { id: 6, n: "Mountain e-bike", c: "Bikes", p: 19990, i: "🚵", img: "j5.jpg" },
+   { id: 1, n: "City e-bike 250W", c: "Bikes", p: 12990, i: "🚲", img: "j1.jpg" },
+  { id: 2, n: "Folding e-scooter", c: "Scooters", p: 4690, was: 5490, i: "🛴", img: "j2.jpg" },
+  { id: 3, n: "Kids quad bike 110cc", c: "Vehicles", p: 8490, was: 9990, i: "🏍️", img: "j3.jpg" },
+  { id: 4, n: "Camera drone 4K", c: "Gadgets", p: 1990, was: 2490, i: "🚁", img: "j4.jpg" },
+  { id: 5, n: "Electric moped 45 km/h", c: "Scooters", p: 17990, i: "🛵" },
+  { id: 6, n: "Mountain e-bike", c: "Bikes", p: 19990, i: "🚵", img: "j5.jpg" },
   { id: 7, n: "Mini electric car", c: "Vehicles", p: 39990, i: "🚗" },
   { id: 8, n: "Bluetooth speaker", c: "Gadgets", p: 490, was: 690, i: "🔊" },
 ];
