@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arngren – Redesign Prototype</title>
+<title>Arngren – Bikes, Scooters &amp; Gadgets</title>
+<meta name="description" content="Shop electric bikes, scooters, drones and gadgets at Arngren. Clear prices, fast search and easy checkout.">
+<meta property="og:type" content="website"><meta property="og:title" content="Arngren – Bikes, Scooters &amp; Gadgets"><meta property="og:description" content="Electric bikes, scooters, drones and gadgets at clear prices."><meta property="og:image" content="Cutout_2.jpg">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1F4E79">
-<link rel="icon" type="image/svg+xml" href="Cutout_2.jpg">
+<link rel="icon" type="image/jpeg" href="Cutout_2.jpg">
 <link rel="apple-touch-icon" href="Cutout_2.jpg">
 <!-- fonts load in the background so they never block the page -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Lora:wght@400;700&family=Nunito:wght@400;700;800&family=Courier+Prime:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Patrick+Hand&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Lora:wght@400;700&family=Nunito:wght@400;700;800&family=Courier+Prime:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Patrick+Hand&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{var m=localStorage.getItem("mode")||"auto";document.documentElement.dataset.theme=(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){}</script>
 <script>try{document.documentElement.dataset.font=localStorage.getItem("arnFont")||"default"}catch(e){}</script>
 </head>
@@ -23,19 +26,31 @@
   <a class="logo" href="#"><img src="Cutout_2.jpg" alt="" width="36" height="36" onerror="this.remove()">Arngren</a>
   <nav aria-label="Main"><a href="#main" data-nav="shop" aria-current="page"><i aria-hidden="true">🛍️</i><span>Shop</span></a><a href="#main" data-nav="deals"><i aria-hidden="true">🏷️</i><span>Deals</span></a><a href="#help" data-nav="help" aria-haspopup="dialog"><i aria-hidden="true">💬</i><span>Help</span></a></nav>
   <button id="setBtn" class="gear" aria-label="Settings" aria-haspopup="dialog" title="Settings">⚙️</button>
-  <button id="cartBtn" aria-label="Cart">Cart <span id="cartCount">0</span></button>
+  <button id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">Cart <span id="cartCount">0</span></button>
 </header>
 <div class="aurora" aria-hidden="true"></div>
 <section class="hero">
-  <h1>Bikes, scooters , gadgets and more all available.</h1>
+  <h1>Bikes, scooters, gadgets and more.</h1>
   <label for="search" class="sr">Search products</label>
-  <input id="search" type="search" placeholder="Search e.g. scooter, drone…">
+  <input id="search" type="search" placeholder="Search products, e.g. scooter, drone…" autocomplete="off">
 </section>
 <nav class="crumbs" aria-label="Breadcrumb">Home › <span id="crumb">All products</span></nav>
-<div class="chips" role="group" aria-label="Categories" id="chips"></div>
+<div class="toolbar"><div class="chips" role="group" aria-label="Categories" id="chips"></div>
+<label class="sort"><span class="sr">Sort products</span><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></label></div>
 <main id="main"><p id="empty" hidden>No products match. Try another word or pick “All”.</p><div class="grid" id="grid"></div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<footer>Prototype for an HCI course – not the real arngren.net</footer>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div><strong>Arngren</strong><p>Bikes, scooters and gadgets at clear prices.</p></div>
+    <div><strong>Shop</strong><a href="#main" data-nav="shop">All products</a><a href="#main" data-nav="deals">Deals</a></div>
+    <div><strong>Support</strong><a href="#help" data-nav="help">Help &amp; FAQ</a><a href="mailto:support@arngren.example">Contact us</a></div>
+  </div>
+  <p class="copy">© <span id="year">2026</span> Arngren. All rights reserved. Prices in NOK incl. VAT.</p>
+</footer>
+<dialog id="cart" aria-labelledby="cartTitle"><div class="sheet">
+  <div class="sheet-head"><h2 id="cartTitle">Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div id="cartBody"></div>
+</div></dialog>
 <dialog id="settings" aria-labelledby="setTitle"><div class="sheet">
   <div class="sheet-head"><h2 id="setTitle">Settings</h2><button class="x" id="closeSet" aria-label="Close settings">✕</button></div>
   <h3>Theme</h3><div class="opts" role="group" aria-label="Theme"><button class="opt" data-mode="light"><b>☀️</b>Light</button><button class="opt" data-mode="dark"><b>🌙</b>Nordic night</button><button class="opt" data-mode="auto"><b>💻</b>Match device</button></div>
@@ -47,8 +62,9 @@
   <details open><summary>How do I find something?</summary><p>Type in the search box or tap a category chip. Tap <b>Shop</b> to reset everything.</p></details>
   <details><summary>Where are the bargains?</summary><p>Tap <b>Deals</b> to see only reduced items, marked with a red badge.</p></details>
   <details><summary>Can I change how the site looks?</summary><p>Yes. Tap the ⚙️ button for themes and six font styles. We remember your choice.</p></details>
-  <details><summary>This is only a prototype</summary><p>Nothing is really sold here. It is an HCI course project.</p></details>
+  <details><summary>Delivery and returns</summary><p>Orders ship within 2 working days. You can return unused items within 14 days.</p></details>
+  <details><summary>How do I contact support?</summary><p>Email <a href="mailto:support@arngren.example">support@arngren.example</a>. We reply within one working day.</p></details>
 </div></dialog>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
